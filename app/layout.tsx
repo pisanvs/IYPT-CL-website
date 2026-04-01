@@ -28,6 +28,10 @@ export const metadata: Metadata = {
   title: 'IYPT Chile — Clasificatorio Nacional 2026',
   description:
     "El IYPT Chile es el proceso de selección nacional para el International Young Physicists' Tournament 2027. Un torneo de investigación, experimentación y debate científico para equipos de enseñanza media.",
+  metadataBase: new URL('https://iypt.pisanvs.cl'),
+  alternates: {
+    canonical: '/',
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
