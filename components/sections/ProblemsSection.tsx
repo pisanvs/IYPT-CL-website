@@ -6,6 +6,7 @@ import SectionHeader from '@/components/ui/SectionHeader';
 import ProblemsBgCanvas from '@/components/problems/ProblemsBgCanvas';
 import ProblemSlide from '@/components/problems/ProblemSlide';
 import ProblemsNavDots from '@/components/problems/ProblemsNavDots';
+import ProblemsNavArrows from '@/components/problems/ProblemsNavArrows';
 import { useProblemsScroll } from '@/hooks/useProblemsScroll';
 import { PROBLEMS } from '@/data/problems';
 
@@ -21,6 +22,14 @@ export default function ProblemsSection() {
     const targetScroll = el.offsetTop + (idx / PROBLEMS.length) * sh + sh / PROBLEMS.length / 2;
     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
   }, []);
+
+  const handlePrev = useCallback(() => {
+    if (activeIndex > 0) handleDotClick(activeIndex - 1);
+  }, [activeIndex, handleDotClick]);
+
+  const handleNext = useCallback(() => {
+    if (activeIndex < PROBLEMS.length - 1) handleDotClick(activeIndex + 1);
+  }, [activeIndex, handleDotClick]);
 
   return (
     <div id="problemas-section" style={{ position: 'relative', zIndex: 20 }}>
@@ -71,6 +80,15 @@ export default function ProblemsSection() {
           ))}
         </div>
       </div>
+
+      {/* Nav arrows */}
+      <ProblemsNavArrows
+        activeIndex={activeIndex}
+        count={PROBLEMS.length}
+        visible={navVisible}
+        onPrev={handlePrev}
+        onNext={handleNext}
+      />
 
       {/* Nav dots */}
       <ProblemsNavDots
