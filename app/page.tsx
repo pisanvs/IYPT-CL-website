@@ -5,6 +5,7 @@ import LogoBar from '@/components/sections/LogoBar';
 import HowItWorks from '@/components/sections/HowItWorks';
 import ProblemsSection from '@/components/sections/ProblemsSection';
 import WhatIsIypt from '@/components/sections/WhatIsIypt';
+import Gallery from '@/components/sections/Gallery';
 import Timeline from '@/components/sections/Timeline';
 import Requirements from '@/components/sections/Requirements';
 import FAQ from '@/components/sections/FAQ';
@@ -22,6 +23,7 @@ export default function Home() {
         <HowItWorks />
         <ProblemsSection />
         <WhatIsIypt />
+        <Gallery />
         <Timeline />
         <Requirements />
         <FAQ />
