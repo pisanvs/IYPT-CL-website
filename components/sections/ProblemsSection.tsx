@@ -19,7 +19,8 @@ export default function ProblemsSection() {
     const el = scrollRef.current;
     if (!el) return;
     const sh = el.offsetHeight - window.innerHeight;
-    const targetScroll = el.offsetTop + (idx / PROBLEMS.length) * sh + sh / PROBLEMS.length / 2;
+    const elDocTop = el.getBoundingClientRect().top + window.scrollY;
+    const targetScroll = elDocTop + (idx / PROBLEMS.length) * sh + sh / PROBLEMS.length / 2;
     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
   }, []);
 
