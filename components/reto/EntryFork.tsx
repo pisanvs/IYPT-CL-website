@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Button from '@/components/ui/Button';
 import { shareReto, buildRetoUrl } from '@/lib/share';
 import { trackReto } from '@/lib/analytics';
@@ -19,7 +19,7 @@ export default function EntryFork({ slug, teamCode, onApply }: Props) {
   const [showNoTeam, setShowNoTeam] = useState(false);
 
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const myCode = teamCode ?? generateTeamCode();
+  const myCode = useMemo(() => teamCode ?? generateTeamCode(), [teamCode]);
 
   const unlock = () => {
     if (!unlocked) {
