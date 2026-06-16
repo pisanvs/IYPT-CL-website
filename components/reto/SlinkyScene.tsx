@@ -224,33 +224,31 @@ function run2D(mount: HTMLDivElement, mode: 'hold' | 'drop', reduced: boolean): 
   const dropStart = performance.now();
   let raf = 0;
 
-  // Draw a helix between yTop and yBottom as a real spiral with depth.
-  const drawHelix = (cx: number, yOf: (t: number) => number, radius: number, phase: number) => {
-    const STEPS = COILS * 40;
+  const N2 = 9; // coils in the 2D spring — few enough that each loop reads as an ellipse
+
+  // yAxis(t) is the coil-centre height for fraction t (0 top → 1 bottom); the sin term
+  // turns each coil into a vertical ellipse so it reads as an actual coiled spring.
+  const drawHelix = (cx: number, yAxis: (t: number) => number, Rx: number, ry: number, phase: number) => {
+    const STEPS = N2 * 48;
     const segs: { x0: number; y0: number; x1: number; y1: number; depth: number; hue: number }[] = [];
     let prev: { x: number; y: number; ang: number } | null = null;
     for (let i = 0; i <= STEPS; i++) {
       const t = i / STEPS;
-      const ang = t * COILS * Math.PI * 2 + phase;
-      const x = cx + Math.cos(ang) * radius;
-      const y = yOf(t);
-      if (prev) {
-        segs.push({ x0: prev.x, y0: prev.y, x1: x, y1: y, depth: Math.sin((ang + prev.ang) / 2), hue: t });
-      }
+      const ang = t * N2 * Math.PI * 2 + phase;
+      const x = cx + Math.cos(ang) * Rx;
+      const y = yAxis(t) + Math.sin(ang) * ry;
+      if (prev) segs.push({ x0: prev.x, y0: prev.y, x1: x, y1: y, depth: Math.sin((ang + prev.ang) / 2), hue: t });
       prev = { x, y, ang };
     }
-    // back-to-front so near coils occlude far ones
-    segs.sort((a, b) => a.depth - b.depth);
+    segs.sort((a, b) => a.depth - b.depth); // far coils first so near ones occlude them
     for (const s of segs) {
       const front = (s.depth + 1) / 2; // 0 back → 1 front
       ctx.beginPath();
       ctx.moveTo(s.x0, s.y0);
       ctx.lineTo(s.x1, s.y1);
-      const hue = (s.hue * 360) % 360;
-      const light = 30 + front * 32;
-      ctx.strokeStyle = `hsl(${hue} 70% ${light}%)`;
-      ctx.lineWidth = 2.5 + front * 4;
-      ctx.globalAlpha = 0.45 + front * 0.55;
+      ctx.strokeStyle = `hsl(${(s.hue * 320 + 5) % 360} 78% ${30 + front * 32}%)`;
+      ctx.lineWidth = 3 + front * 4.5;
+      ctx.globalAlpha = 0.38 + front * 0.62;
       ctx.lineCap = 'round';
       ctx.stroke();
     }
@@ -260,28 +258,26 @@ function run2D(mount: HTMLDivElement, mode: 'hold' | 'drop', reduced: boolean): 
   const frame = (now: number) => {
     ctx.clearRect(0, 0, W, H);
     const cx = W / 2;
-    const radius = Math.min(W * 0.2, 92);
+    const pitch = Math.max(14, (H * 0.8) / (N2 + 1)); // vertical gap between coils
+    const ry = pitch * 0.62;                          // coil ellipse half-height (< pitch → distinct coils)
+    const Rx = Math.min(pitch * 2.6, W * 0.34);       // coil half-width
+    const len = pitch * (N2 - 1);                     // spring axis length
 
     if (mode === 'drop') {
-      const topY = H * 0.13;
-      const span = H * 0.62;
+      const top = H * 0.12;
       const raw = reduced ? 1 : Math.min(1, (now - dropStart) / DROP_MS);
       const p = raw * raw * (3 - 2 * raw);
-      const front = p; // collapse front travels top→bottom
-      const frontY = topY + front * span;
-      const yOf = (t: number) => {
-        const hangY = topY + t * span;
-        if (t <= front) return frontY - (front - t) * span * 0.12 * (1 - p) - (front - t) * 6;
-        return hangY; // floating
+      const front = p; // collapse front travels top → bottom
+      const frontY = top + front * len;
+      const yAxis = (t: number) => {
+        if (t <= front) return frontY - (front - t) * len * 0.2 * (1 - p); // bunched above the front
+        return top + t * len; // still floating below it
       };
-      drawHelix(cx, yOf, radius, 0);
+      drawHelix(cx, yAxis, Rx, ry, 0);
     } else {
-      const topY = H * 0.16;
-      const span = H * 0.6;
-      const bob = reduced ? 0 : Math.sin(now * 0.0016) * 8;
-      const phase = reduced ? 0 : now * 0.0022;
-      const yOf = (t: number) => topY + bob + t * span;
-      drawHelix(cx, yOf, radius, phase);
+      const top = (H - len) / 2 + (reduced ? 0 : Math.sin(now * 0.0015) * 6);
+      const phase = reduced ? 0 : now * 0.0024;
+      drawHelix(cx, (t) => top + t * len, Rx, ry, phase);
     }
 
     if (!reduced) raf = requestAnimationFrame(frame);
