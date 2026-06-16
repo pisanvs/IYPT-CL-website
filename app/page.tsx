@@ -1,6 +1,7 @@
 import Navigation from '@/components/layout/Navigation';
 import Footer from '@/components/layout/Footer';
 import Hero from '@/components/sections/Hero';
+import Reto from '@/components/sections/Reto';
 import LogoBar from '@/components/sections/LogoBar';
 import HowItWorks from '@/components/sections/HowItWorks';
 import ProblemsSection from '@/components/sections/ProblemsSection';
@@ -19,6 +20,7 @@ export default function Home() {
       <Navigation />
       <main>
         <Hero />
+        <Reto />
         <LogoBar />
         <HowItWorks />
         <ProblemsSection />
