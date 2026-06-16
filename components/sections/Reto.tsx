@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, useEffect, useCallback } from 'react';
-import SlinkyScene from '@/components/reto/SlinkyScene';
+import dynamic from 'next/dynamic';
 import EntryFork from '@/components/reto/EntryFork';
 import TeamSubmissionModal from '@/components/ui/TeamSubmissionModal';
 import { useRetoStory } from '@/hooks/useRetoStory';
@@ -9,6 +9,12 @@ import { FALLING_SLINKY } from '@/data/reto';
 import { submitPrediction } from '@/lib/predictions';
 import { isValidTeamCode } from '@/lib/teamCode';
 import { trackReto } from '@/lib/analytics';
+
+// three.js is heavy + browser-only — load it client-side and keep it off the homepage's critical bundle.
+const SlinkyScene = dynamic(() => import('@/components/reto/SlinkyScene'), {
+  ssr: false,
+  loading: () => <div style={{ minHeight: 300 }} />,
+});
 
 export default function Reto() {
   const story = FALLING_SLINKY;
@@ -35,7 +41,6 @@ export default function Reto() {
   }, []);
 
   const currentBeat = reducedMotion ? beat : activeBeat;
-  const phase = Math.min(1, currentBeat / (story.beats.length - 2)); // collapse by reveal beat
   const beatData = story.beats[currentBeat];
   const isReveal = beatData?.id === 'reveal';
   const isFork = currentBeat >= story.beats.length - 1;
@@ -69,7 +74,7 @@ export default function Reto() {
         <div style={{ position: reducedMotion ? 'static' : 'sticky', top: 0, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: isReveal ? '#0e1b2a' : 'transparent', transition: 'background 0.6s' }}>
           <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'minmax(0,1fr) minmax(0,1fr)', gap: isMobile ? '1.25rem' : '2rem', maxWidth: 1100, padding: '2rem clamp(1.5rem,4vw,3rem)', width: '100%', alignItems: 'center' }}>
             <div style={{ minHeight: 280 }}>
-              <SlinkyScene phase={phase} dark={isReveal} />
+              <SlinkyScene mode={isReveal || isFork ? 'drop' : 'hold'} dark={isReveal} />
             </div>
             <div style={{ color: isReveal ? '#f3f6fa' : 'var(--text)' }}>
               {beatData?.eyebrow && (
