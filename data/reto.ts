@@ -3,7 +3,7 @@ import type { RetoStory } from '@/types';
 export const FALLING_SLINKY: RetoStory = {
   slug: 'falling-slinky',
   beats: [
-    { id: 'setup',   eyebrow: 'Un experimento', text: 'Tienes un slinky colgando de tu mano. Quieto, estirado por su propio peso.' },
+    { id: 'setup',   eyebrow: 'Problema real · IYPT 2007', text: 'No es un acertijo de internet: este fue un problema oficial del Torneo Internacional de Jóvenes Físicos en 2007. Empieza así — tienes un slinky colgando de tu mano, quieto, estirado por su propio peso.' },
     { id: 'tension', text: 'Lo sueltas. En el primer instante… ¿qué hace la parte de abajo?' },
     { id: 'predict', eyebrow: 'Tu predicción queda registrada', text: '¿Qué hace el extremo inferior justo cuando sueltas el slinky?' },
     { id: 'reveal',  text: 'La parte de abajo se queda flotando, quieta en el aire, hasta que el resorte se colapsa entero sobre ella.' },
