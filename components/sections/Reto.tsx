@@ -35,6 +35,7 @@ export default function Reto() {
     const opt = story.options.find((o) => o.id === optId);
     if (!opt) return;
     setGuess(optId);
+    try { localStorage.setItem('reto_predicted', '1'); } catch {}
     trackReto('predict_guess', { option: optId, slug: story.slug });
     const params = new URLSearchParams(window.location.search);
     submitPrediction({

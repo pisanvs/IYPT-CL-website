@@ -1,7 +1,8 @@
 // TeamSubmissionModal.tsx
 'use client';
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import Button from '@/components/ui/Button';
+import { extractUtm, serializeUtm } from '@/lib/utm';
 
 interface TeamSubmissionModalProps {
   open: boolean;
@@ -22,6 +23,12 @@ export default function TeamSubmissionModal({ open, onClose }: TeamSubmissionMod
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const [predicted, setPredicted] = useState(true);
+
+  useEffect(() => {
+    if (!open) return;
+    try { setPredicted(localStorage.getItem('reto_predicted') === '1'); } catch { setPredicted(true); }
+  }, [open]);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,6 +42,12 @@ export default function TeamSubmissionModal({ open, onClose }: TeamSubmissionMod
     params.append('fvv', '1');
     params.append('emailReceipt', 'true');
     params.append('pageHistory', '0');
+    // Attribution: carry the team code + the share UTM into the apply response
+    // (create these two extra short-answer questions on the apply Google Form
+    // and replace the entry ids below — see plan Task 15).
+    const search = window.location.search;
+    params.append('entry.REPLACE_TEAMCODE_APPLY', new URLSearchParams(search).get('equipo') ?? '');
+    params.append('entry.REPLACE_UTM_APPLY', serializeUtm(extractUtm(search)));
     try {
       await fetch('https://docs.google.com/forms/d/e/1FAIpQLScg34y6fYRRIM0AU74XNAmWcyU8XUfg2D-u30X-6iD34ziwjg/formResponse', {
         method: 'POST',
@@ -77,6 +90,20 @@ export default function TeamSubmissionModal({ open, onClose }: TeamSubmissionMod
             <p className="modal-success-title">Inscripción recibida</p>
             <p className="modal-success-sub">Revisaremos tu postulación y te contactaremos pronto.</p>
             <button className="modal-success-close" onClick={onClose}>Cerrar</button>
+          </div>
+        ) : !predicted ? (
+          <div style={{ textAlign: 'center', padding: '1.5rem 0 0.5rem' }}>
+            <p style={{ fontFamily: 'var(--serif)', fontSize: '1.3rem', color: 'var(--text)', marginBottom: '0.5rem' }}>Primero, una predicción</p>
+            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', fontWeight: 300, maxWidth: 320, margin: '0 auto 1.5rem', lineHeight: 1.55 }}>
+              Inscribirse parte por El Reto: predice el experimento y tu respuesta queda registrada para la ceremonia.
+            </p>
+            <button
+              type="button"
+              className="iypt-btn iypt-btn-primary"
+              onClick={() => { onClose(); document.getElementById('reto')?.scrollIntoView({ behavior: 'smooth' }); }}
+            >
+              Ir a la predicción ↑
+            </button>
           </div>
         ) : (
           <form ref={formRef} onSubmit={handleSubmit} className="modal-form">
