@@ -43,8 +43,10 @@ export async function POST(request: Request): Promise<Response> {
     },
     body: JSON.stringify({
       email_address: email,
-      status_if_new: 'subscribed', // single opt-in
-      status: 'subscribed',
+      // single opt-in for NEW members only; omit `status` so the upsert never
+      // tries to re-subscribe a previously unsubscribed/cleaned member (Mailchimp
+      // rejects that with a 400 compliance error).
+      status_if_new: 'subscribed',
       tags: [body.source === 'final_cta' ? 'final_cta' : 'reto'],
     }),
   });

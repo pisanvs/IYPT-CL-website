@@ -41,5 +41,12 @@ describe('POST /api/subscribe', () => {
     const sent = JSON.parse(init.body);
     expect(sent.email_address).toBe('ana@mail.cl');
     expect(sent.status_if_new).toBe('subscribed');
+    expect(sent.status).toBeUndefined();
+  });
+
+  it('returns 502 when Mailchimp responds with an error', async () => {
+    fetchMock.mockResolvedValue({ ok: false, status: 400, json: async () => ({}) });
+    const res = await POST(req({ email: 'valid@test.cl', source: 'reto' }));
+    expect(res.status).toBe(502);
   });
 });

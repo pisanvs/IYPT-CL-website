@@ -9,13 +9,15 @@ import { generateTeamCode } from '@/lib/teamCode';
 interface Props {
   slug: string;
   teamCode: string | null;        // from deep link, or null if captain
+  rewardUrl: string;              // unlocked-reward video (Veritasium)
   onApply: () => void;            // opens TeamSubmissionModal
 }
 
-export default function EntryFork({ slug, teamCode, onApply }: Props) {
+export default function EntryFork({ slug, teamCode, rewardUrl, onApply }: Props) {
   const [unlocked, setUnlocked] = useState(false);
   const [email, setEmail] = useState('');
   const [emailDone, setEmailDone] = useState(false);
+  const [emailError, setEmailError] = useState(false);
   const [showNoTeam, setShowNoTeam] = useState(false);
 
   const origin = typeof window !== 'undefined' ? window.location.origin : '';
@@ -43,14 +45,20 @@ export default function EntryFork({ slug, teamCode, onApply }: Props) {
 
   const submitEmail = async (e: React.FormEvent) => {
     e.preventDefault();
-    await fetch('/api/subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, source: 'reto' }),
-    });
-    setEmailDone(true);
-    trackReto('email_capture', { source: 'reto' });
-    unlock();
+    setEmailError(false);
+    try {
+      const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, source: 'reto' }),
+      });
+      if (!res.ok) throw new Error('subscribe_failed');
+      setEmailDone(true);
+      trackReto('email_capture', { source: 'reto' });
+      unlock();
+    } catch {
+      setEmailError(true);
+    }
   };
 
   const apply = () => { onApply(); trackReto('apply_open'); unlock(); };
@@ -75,6 +83,9 @@ export default function EntryFork({ slug, teamCode, onApply }: Props) {
               <button type="submit" className="iypt-btn iypt-btn-primary" style={{ fontSize: '0.8rem', padding: '0.55rem 1rem' }}>Avísame</button>
             </form>
           )}
+          {emailError && (
+            <p style={{ fontSize: '0.78rem', color: '#b91c1c', marginBottom: '0.75rem' }}>No pudimos guardarte. Intenta de nuevo.</p>
+          )}
           <Button variant="ghost" onClick={teacher}>🎓 Mándaselo a tu profe</Button>
         </div>
       )}
@@ -86,7 +97,7 @@ export default function EntryFork({ slug, teamCode, onApply }: Props) {
 
       <div style={{ marginTop: '0.5rem', textAlign: 'center' }}>
         {unlocked ? (
-          <a href="https://www.youtube.com/watch?v=uiyMuHuCFo4" target="_blank" rel="noopener noreferrer"
+          <a href={rewardUrl} target="_blank" rel="noopener noreferrer"
             style={{ color: 'var(--accent-light)', fontSize: '0.85rem', textDecoration: 'none' }}>
             🎬 Ver el experimento real en cámara lenta →
           </a>

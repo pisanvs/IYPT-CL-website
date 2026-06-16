@@ -18,11 +18,20 @@ export default function Reto() {
   const [guess, setGuess] = useState<string | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const [teamCode, setTeamCode] = useState<string | null>(null);
+  const [isMobile, setIsMobile] = useState(false);
+  const revealTrackedRef = useRef(false);
 
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get('equipo');
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time SSR-safe read of the invite deep link on mount
     if (code && isValidTeamCode(code)) setTeamCode(code);
+  }, []);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
   }, []);
 
   const currentBeat = reducedMotion ? beat : activeBeat;
@@ -47,13 +56,18 @@ export default function Reto() {
     }).catch(() => {});
   }, [guess, story]);
 
-  useEffect(() => { if (isReveal) trackReto('reveal_view'); }, [isReveal]);
+  useEffect(() => {
+    if (isReveal && !revealTrackedRef.current) {
+      revealTrackedRef.current = true;
+      trackReto('reveal_view');
+    }
+  }, [isReveal]);
 
   return (
     <section id="reto" style={{ position: 'relative', zIndex: 20 }}>
       <div ref={scrollRef} style={{ height: reducedMotion ? 'auto' : '500vh', position: 'relative' }}>
         <div style={{ position: reducedMotion ? 'static' : 'sticky', top: 0, minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', background: isReveal ? '#0e1b2a' : 'transparent', transition: 'background 0.6s' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) minmax(0,1fr)', gap: '2rem', maxWidth: 1100, padding: '2rem clamp(1.5rem,4vw,3rem)', width: '100%', alignItems: 'center' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'minmax(0,1fr) minmax(0,1fr)', gap: isMobile ? '1.25rem' : '2rem', maxWidth: 1100, padding: '2rem clamp(1.5rem,4vw,3rem)', width: '100%', alignItems: 'center' }}>
             <div style={{ minHeight: 280 }}>
               <SlinkyScene phase={phase} dark={isReveal} />
             </div>
@@ -92,7 +106,7 @@ export default function Reto() {
 
               {isFork && (
                 <div style={{ marginTop: '1.5rem' }}>
-                  <EntryFork slug={story.slug} teamCode={teamCode} onApply={() => setModalOpen(true)} />
+                  <EntryFork slug={story.slug} teamCode={teamCode} rewardUrl={story.rewardUrl} onApply={() => setModalOpen(true)} />
                 </div>
               )}
             </div>
