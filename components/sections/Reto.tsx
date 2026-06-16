@@ -21,6 +21,7 @@ export default function Reto() {
 
   useEffect(() => {
     const code = new URLSearchParams(window.location.search).get('equipo');
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time SSR-safe read of the invite deep link on mount
     if (code && isValidTeamCode(code)) setTeamCode(code);
   }, []);
 
