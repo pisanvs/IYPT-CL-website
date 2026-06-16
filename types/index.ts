@@ -81,3 +81,26 @@ export interface NavLink {
   href: string;
   isCta?: boolean;
 }
+
+// ─── Reto (prediction story) ───────────────────────────────────────────────────
+
+export interface RetoOption {
+  id: string;        // 'fall' | 'slow' | 'float'
+  label: string;     // 'se queda flotando'
+  correct: boolean;
+}
+
+export interface RetoBeat {
+  id: string;        // 'setup' | 'tension' | 'predict' | 'reveal' | 'iypt' | 'fork'
+  eyebrow?: string;
+  text: string;
+}
+
+export interface RetoStory {
+  slug: string;            // 'falling-slinky'
+  beats: RetoBeat[];
+  options: RetoOption[];
+  revealHeadline: string;
+  revealWhy: string;
+  rewardUrl: string;       // Veritasium link
+}
