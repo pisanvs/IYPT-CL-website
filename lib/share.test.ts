@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { buildRetoUrl, buildShareText, type ShareKind } from './share';
+import { buildRetoUrl, buildShareText } from './share';
 
 const ORIGIN = 'https://iypt.pisanvs.cl';
 
