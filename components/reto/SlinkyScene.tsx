@@ -4,19 +4,16 @@ import { useRef, useEffect } from 'react';
 import * as THREE from 'three';
 
 /**
- * SlinkyScene — a real 3D rainbow slinky (helix tube geometry) rendered with three.js.
+ * SlinkyScene — a rainbow spiral slinky.
  *
- * mode="hold" → the slinky tumbles down an endless isometric staircase (idle loop).
- * mode="drop" → released: the top coils collapse and accelerate while the bottom
- *               coil stays floating until the compression wave reaches it. Plays once.
+ * Renders a real 3D helix with three.js when WebGL is available, and gracefully
+ * falls back to a 2D-canvas helix (an actual cos/sin spiral with depth shading)
+ * when it isn't — so the section works on machines with no GPU / WebGL disabled
+ * (common on school Chromebooks), never throwing.
  *
- * Notes:
- * - Orthographic camera at an Escher-ish iso angle for the "impossible stairs" feel.
- *   (A truly impossible Penrose loop is a 2D projection illusion and can't be real
- *   3D geometry — this is a real descending staircase that recycles infinitely.)
- * - Honors prefers-reduced-motion with a single static frame.
- * - three is loaded only on the client (this component is dynamically imported with
- *   ssr:false from the Reto section), so it stays out of the homepage's critical path.
+ * mode="hold" → idle: the slinky spins / tumbles down endless stairs.
+ * mode="drop" → released: the top collapses while the bottom coil floats. Plays once.
+ * Honors prefers-reduced-motion with a static frame.
  */
 
 interface Props {
@@ -25,17 +22,41 @@ interface Props {
 }
 
 const COILS = 16;
+const DROP_MS = 1250;
+
+export default function SlinkyScene({ mode, dark = false }: Props) {
+  const mountRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const mount = mountRef.current;
+    if (!mount) return;
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let cleanup: () => void = () => {};
+    try {
+      cleanup = runWebGL(mount, mode, dark, reduced);
+    } catch {
+      // WebGL unavailable (no GPU, disabled, sandboxed) — use the 2D spiral.
+      cleanup = run2D(mount, mode, reduced);
+    }
+    return cleanup;
+  }, [mode, dark]);
+
+  return <div ref={mountRef} aria-hidden style={{ width: '100%', height: '100%', minHeight: 300, maxHeight: '62vh' }} />;
+}
+
+/* ───────────────────────── three.js (WebGL) ───────────────────────── */
+
 const COIL_R = 1;
 const WIRE_R = 0.075;
 const SLINKY_H = 2.4;
-const DROP_MS = 1250;
 
-// Build the helix points for a given vertical-compression profile.
-// compress(i01) returns the y for the coil fraction i01 ∈ [0,1] (0 = bottom, 1 = top).
 function helixCurve(compress: (t: number) => number, segments: number) {
   const pts: THREE.Vector3[] = [];
   for (let i = 0; i <= segments; i++) {
-    const t = i / segments;                  // 0 bottom → 1 top
+    const t = i / segments;
     const ang = t * COILS * Math.PI * 2;
     pts.push(new THREE.Vector3(Math.cos(ang) * COIL_R, compress(t), Math.sin(ang) * COIL_R));
   }
@@ -47,7 +68,7 @@ function paintRainbow(geo: THREE.BufferGeometry) {
   const colors = new Float32Array(uv.count * 3);
   const c = new THREE.Color();
   for (let i = 0; i < uv.count; i++) {
-    c.setHSL(uv.getX(i) % 1, 0.72, 0.55); // one full rainbow along the spring
+    c.setHSL(uv.getX(i) % 1, 0.72, 0.55);
     colors[i * 3] = c.r;
     colors[i * 3 + 1] = c.g;
     colors[i * 3 + 2] = c.b;
@@ -55,162 +76,227 @@ function paintRainbow(geo: THREE.BufferGeometry) {
   geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 }
 
-export default function SlinkyScene({ mode, dark = false }: Props) {
-  const mountRef = useRef<HTMLDivElement>(null);
+function runWebGL(mount: HTMLDivElement, mode: 'hold' | 'drop', dark: boolean, reduced: boolean): () => void {
+  let W = mount.clientWidth || 480;
+  let H = mount.clientHeight || 320;
 
-  useEffect(() => {
-    const mount = mountRef.current;
-    if (!mount) return;
+  // Throws synchronously if a context can't be created → caught by caller.
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, failIfMajorPerformanceCaveat: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(W, H);
+  mount.appendChild(renderer.domElement);
 
-    let W = mount.clientWidth || 480;
-    let H = mount.clientHeight || 320;
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scene = new THREE.Scene();
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(W, H);
-    mount.appendChild(renderer.domElement);
+  const FRUSTUM = 6;
+  const camera = new THREE.OrthographicCamera(0, 0, 0, 0, 0.1, 100);
+  const setCamera = () => {
+    const aspect = W / H;
+    camera.left = (-FRUSTUM * aspect) / 2;
+    camera.right = (FRUSTUM * aspect) / 2;
+    camera.top = FRUSTUM / 2;
+    camera.bottom = -FRUSTUM / 2;
+    camera.updateProjectionMatrix();
+  };
+  setCamera();
+  camera.position.set(6, 5, 6);
+  camera.lookAt(0, 0, 0);
 
-    const scene = new THREE.Scene();
+  scene.add(new THREE.AmbientLight(0xffffff, dark ? 0.55 : 0.75));
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.0);
+  keyLight.position.set(4, 8, 5);
+  scene.add(keyLight);
+  const rim = new THREE.DirectionalLight(dark ? 0x7fb0e0 : 0xbcd6ef, 0.5);
+  rim.position.set(-5, 2, -4);
+  scene.add(rim);
 
-    const FRUSTUM = 6;
-    const camera = new THREE.OrthographicCamera(0, 0, 0, 0, 0.1, 100);
-    const setCamera = () => {
-      const aspect = W / H;
-      camera.left = (-FRUSTUM * aspect) / 2;
-      camera.right = (FRUSTUM * aspect) / 2;
-      camera.top = FRUSTUM / 2;
-      camera.bottom = -FRUSTUM / 2;
-      camera.updateProjectionMatrix();
-    };
-    setCamera();
-    camera.position.set(6, 5, 6);
-    camera.lookAt(0, 0, 0);
+  const slinkyMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.45 });
+  const segments = COILS * 18;
+  const initialGeo = new THREE.TubeGeometry(helixCurve((t) => (t - 0.5) * SLINKY_H, segments), segments, WIRE_R, 8, false);
+  paintRainbow(initialGeo);
+  const slinky = new THREE.Mesh(initialGeo, slinkyMat);
+  const slinkyGroup = new THREE.Group();
+  slinkyGroup.add(slinky);
+  scene.add(slinkyGroup);
 
-    // lights
-    scene.add(new THREE.AmbientLight(0xffffff, dark ? 0.55 : 0.75));
-    const key = new THREE.DirectionalLight(0xffffff, 1.0);
-    key.position.set(4, 8, 5);
-    scene.add(key);
-    const rim = new THREE.DirectionalLight(dark ? 0x7fb0e0 : 0xbcd6ef, 0.5);
-    rim.position.set(-5, 2, -4);
-    scene.add(rim);
+  const rebuildSlinky = (compress: (t: number) => number) => {
+    const next = new THREE.TubeGeometry(helixCurve(compress, segments), segments, WIRE_R, 8, false);
+    paintRainbow(next);
+    slinky.geometry.dispose();
+    slinky.geometry = next;
+  };
 
-    const slinkyMat = new THREE.MeshStandardMaterial({
-      vertexColors: true,
-      roughness: 0.3,
-      metalness: 0.45,
-    });
+  const stairGroup = new THREE.Group();
+  const STEP_COUNT = 9;
+  const STEP = new THREE.Vector3(-1.15, -0.62, -1.15);
+  const stepMat = new THREE.MeshStandardMaterial({ color: dark ? 0x1a3450 : 0xe7e3dc, roughness: 0.9 });
+  const stepGeo = new THREE.BoxGeometry(1.7, 0.34, 1.7);
+  const steps: THREE.Mesh[] = [];
+  for (let i = 0; i < STEP_COUNT; i++) {
+    const m = new THREE.Mesh(stepGeo, stepMat);
+    steps.push(m);
+    stairGroup.add(m);
+  }
+  scene.add(stairGroup);
 
-    // ---- the slinky mesh (rebuildable for the drop) ----
-    const segments = COILS * 18;
-    const initialGeo = new THREE.TubeGeometry(
-      helixCurve((t) => (t - 0.5) * SLINKY_H, segments),
-      segments,
-      WIRE_R,
-      8,
-      false,
-    );
-    paintRainbow(initialGeo);
-    const slinky = new THREE.Mesh(initialGeo, slinkyMat);
-    const slinkyGroup = new THREE.Group();
-    slinkyGroup.add(slinky);
-    scene.add(slinkyGroup);
-
-    const rebuildSlinky = (compress: (t: number) => number) => {
-      const next = new THREE.TubeGeometry(helixCurve(compress, segments), segments, WIRE_R, 8, false);
-      paintRainbow(next);
-      slinky.geometry.dispose();
-      slinky.geometry = next;
-    };
-
-    // ---- the staircase (hold) ----
-    const stairGroup = new THREE.Group();
-    const STEP_COUNT = 9;
-    const STEP = new THREE.Vector3(-1.15, -0.62, -1.15); // descent vector per step
-    const stepMat = new THREE.MeshStandardMaterial({
-      color: dark ? 0x1a3450 : 0xe7e3dc,
-      roughness: 0.9,
-      metalness: 0.0,
-    });
-    const stepGeo = new THREE.BoxGeometry(1.7, 0.34, 1.7);
-    const steps: THREE.Mesh[] = [];
+  const placeSteps = (scroll: number) => {
     for (let i = 0; i < STEP_COUNT; i++) {
-      const m = new THREE.Mesh(stepGeo, stepMat);
-      steps.push(m);
-      stairGroup.add(m);
+      const idx = i - (((scroll % 1) + 1) % 1) - Math.floor(STEP_COUNT / 2);
+      steps[i].position.set(STEP.x * idx, STEP.y * idx, STEP.z * idx);
     }
-    scene.add(stairGroup);
+  };
 
-    const placeSteps = (scroll: number) => {
-      // scroll ∈ continuous "steps". place each step, recycling so it loops forever.
-      for (let i = 0; i < STEP_COUNT; i++) {
-        const k = i - ((scroll % 1) + 1) % 1; // sub-step offset
-        const idx = k - Math.floor(STEP_COUNT / 2);
-        steps[i].position.set(STEP.x * idx, STEP.y * idx, STEP.z * idx);
+  const dropStart = performance.now();
+  let raf = 0;
+
+  const render = (now: number) => {
+    if (mode === 'drop') {
+      stairGroup.visible = false;
+      const raw = reduced ? 1 : Math.min(1, (now - dropStart) / DROP_MS);
+      const p = raw * raw * (3 - 2 * raw);
+      const front = 1 - p;
+      rebuildSlinky((t) => {
+        const hangY = (t - 0.5) * SLINKY_H;
+        if (t > front) {
+          const frontY = (front - 0.5) * SLINKY_H;
+          const k = (t - front) / Math.max(1e-3, 1 - front);
+          return frontY + k * 0.12 * SLINKY_H * (1 - p);
+        }
+        return hangY;
+      });
+      slinkyGroup.position.set(0, 0, 0);
+      slinkyGroup.rotation.set(0, now * 0.0002, 0);
+    } else {
+      stairGroup.visible = true;
+      placeSteps(reduced ? 0 : now * 0.0005);
+      slinkyGroup.position.set(0, reduced ? 0 : Math.sin(now * 0.0016) * 0.12, 0);
+      slinkyGroup.rotation.set(reduced ? 0.4 : now * 0.0016, reduced ? 0 : now * 0.0004, 0);
+    }
+    renderer.render(scene, camera);
+    if (!reduced) raf = requestAnimationFrame(render);
+  };
+  raf = requestAnimationFrame(render);
+
+  const ro = new ResizeObserver(() => {
+    W = mount.clientWidth || W;
+    H = mount.clientHeight || H;
+    renderer.setSize(W, H);
+    setCamera();
+    if (reduced) render(performance.now());
+  });
+  ro.observe(mount);
+
+  return () => {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    renderer.dispose();
+    slinky.geometry.dispose();
+    slinkyMat.dispose();
+    stepGeo.dispose();
+    stepMat.dispose();
+    if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
+  };
+}
+
+/* ───────────────────────── 2D canvas fallback (no WebGL) ───────────────────────── */
+
+function run2D(mount: HTMLDivElement, mode: 'hold' | 'drop', reduced: boolean): () => void {
+  const canvas = document.createElement('canvas');
+  canvas.style.display = 'block';
+  canvas.style.width = '100%';
+  canvas.style.height = '100%';
+  mount.appendChild(canvas);
+  const ctx = canvas.getContext('2d')!;
+
+  let W = 0;
+  let H = 0;
+  const resize = () => {
+    const rect = mount.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = rect.width || 480;
+    H = rect.height || 320;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+
+  const dropStart = performance.now();
+  let raf = 0;
+
+  // Draw a helix between yTop and yBottom as a real spiral with depth.
+  const drawHelix = (cx: number, yOf: (t: number) => number, radius: number, phase: number) => {
+    const STEPS = COILS * 40;
+    const segs: { x0: number; y0: number; x1: number; y1: number; depth: number; hue: number }[] = [];
+    let prev: { x: number; y: number; ang: number } | null = null;
+    for (let i = 0; i <= STEPS; i++) {
+      const t = i / STEPS;
+      const ang = t * COILS * Math.PI * 2 + phase;
+      const x = cx + Math.cos(ang) * radius;
+      const y = yOf(t);
+      if (prev) {
+        segs.push({ x0: prev.x, y0: prev.y, x1: x, y1: y, depth: Math.sin((ang + prev.ang) / 2), hue: t });
       }
-    };
+      prev = { x, y, ang };
+    }
+    // back-to-front so near coils occlude far ones
+    segs.sort((a, b) => a.depth - b.depth);
+    for (const s of segs) {
+      const front = (s.depth + 1) / 2; // 0 back → 1 front
+      ctx.beginPath();
+      ctx.moveTo(s.x0, s.y0);
+      ctx.lineTo(s.x1, s.y1);
+      const hue = (s.hue * 360) % 360;
+      const light = 30 + front * 32;
+      ctx.strokeStyle = `hsl(${hue} 70% ${light}%)`;
+      ctx.lineWidth = 2.5 + front * 4;
+      ctx.globalAlpha = 0.45 + front * 0.55;
+      ctx.lineCap = 'round';
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  };
 
-    const dropStart = performance.now();
-    let raf = 0;
+  const frame = (now: number) => {
+    ctx.clearRect(0, 0, W, H);
+    const cx = W / 2;
+    const radius = Math.min(W * 0.2, 92);
 
-    const render = (now: number) => {
-      if (mode === 'drop') {
-        stairGroup.visible = false;
-        const raw = reduced ? 1 : Math.min(1, (now - dropStart) / DROP_MS);
-        const p = raw * raw * (3 - 2 * raw); // smoothstep
-        const front = 1 - p;                 // collapse front fraction (1 top → 0 bottom)
-        // top coils bunch toward the front; coils below the front keep their hang height.
-        rebuildSlinky((t) => {
-          const hangY = (t - 0.5) * SLINKY_H;
-          if (t > front) {
-            // collapsed: pull toward the front height, compressed
-            const frontY = (front - 0.5) * SLINKY_H;
-            const k = (t - front) / Math.max(1e-3, 1 - front);
-            return frontY + k * 0.12 * SLINKY_H * (1 - p);
-          }
-          return hangY; // still floating
-        });
-        slinkyGroup.position.set(0, 0, 0);
-        slinkyGroup.rotation.set(0, now * 0.0002, 0);
-      } else {
-        stairGroup.visible = true;
-        const scroll = reduced ? 0 : now * 0.0005; // steps per ms
-        placeSteps(scroll);
-        // slinky tumbles in place while the staircase scrolls beneath → walks down
-        const tumble = reduced ? 0.4 : now * 0.0016;
-        slinkyGroup.position.set(0, Math.sin(now * 0.0016) * 0.12, 0);
-        slinkyGroup.rotation.set(tumble, now * 0.0004, 0);
-      }
+    if (mode === 'drop') {
+      const topY = H * 0.13;
+      const span = H * 0.62;
+      const raw = reduced ? 1 : Math.min(1, (now - dropStart) / DROP_MS);
+      const p = raw * raw * (3 - 2 * raw);
+      const front = p; // collapse front travels top→bottom
+      const frontY = topY + front * span;
+      const yOf = (t: number) => {
+        const hangY = topY + t * span;
+        if (t <= front) return frontY - (front - t) * span * 0.12 * (1 - p) - (front - t) * 6;
+        return hangY; // floating
+      };
+      drawHelix(cx, yOf, radius, 0);
+    } else {
+      const topY = H * 0.16;
+      const span = H * 0.6;
+      const bob = reduced ? 0 : Math.sin(now * 0.0016) * 8;
+      const phase = reduced ? 0 : now * 0.0022;
+      const yOf = (t: number) => topY + bob + t * span;
+      drawHelix(cx, yOf, radius, phase);
+    }
 
-      renderer.render(scene, camera);
-      if (!reduced) raf = requestAnimationFrame(render);
-    };
+    if (!reduced) raf = requestAnimationFrame(frame);
+  };
+  raf = requestAnimationFrame(frame);
 
-    raf = requestAnimationFrame(render);
+  const ro = new ResizeObserver(() => {
+    resize();
+    if (reduced) frame(performance.now());
+  });
+  ro.observe(mount);
 
-    const ro = new ResizeObserver(() => {
-      W = mount.clientWidth || W;
-      H = mount.clientHeight || H;
-      renderer.setSize(W, H);
-      setCamera();
-      if (reduced) render(performance.now());
-    });
-    ro.observe(mount);
-
-    return () => {
-      cancelAnimationFrame(raf);
-      ro.disconnect();
-      renderer.dispose();
-      slinky.geometry.dispose();
-      slinkyMat.dispose();
-      stepGeo.dispose();
-      stepMat.dispose();
-      if (renderer.domElement.parentNode === mount) mount.removeChild(renderer.domElement);
-    };
-  }, [mode, dark]);
-
-  return <div ref={mountRef} aria-hidden style={{ width: '100%', height: '100%', minHeight: 300, maxHeight: '62vh' }} />;
+  return () => {
+    cancelAnimationFrame(raf);
+    ro.disconnect();
+    if (canvas.parentNode === mount) mount.removeChild(canvas);
+  };
 }
