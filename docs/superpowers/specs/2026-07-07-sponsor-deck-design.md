@@ -236,3 +236,33 @@ finalized:
 A working copy of the built deck lives at `docs/sponsor-deck/index.html` in this repo (not part
 of the Next.js app — a standalone file), in addition to the hosted Artifact link shared with the
 organizer.
+
+## 15. Copy rewrite — the "reboot" narrative
+
+The first draft's copy was generic and was rejected. Rewritten after pulling real context from
+the organizer's own planning vault (`Projects/IYPT/` notes) and iypt.org, and restructured around
+Cialdini's influence principles rather than an info-dump of every fact gathered:
+
+- **The real story:** Chile ran IYPT 2015–2019 with MIT support; Colegio Alianza Austral
+  (Coyhaique) reached IYPT 2018 in Beijing — the only Chilean team ever to reach internationals.
+  It stopped because the program depended entirely on university funding/distribution with no
+  second anchor. The dormant `@iyptchile` social accounts (inactive since 2019) are a real,
+  checkable artifact of that history. This is the deck's spine: it's a comeback, not a cold start
+  — *liking/authority* through honesty about why it failed, *consistency* by naming the concrete
+  structural fix (decentralized model, direct school outreach, 15-month build-up) rather than
+  vague reassurance.
+- **Real team, not placeholders:** replaced invented "nombre por confirmar" cards with the actual
+  organizing team from the vault — Max Morel (lead; TEDx credential stays personal, per §14),
+  Marina Stepanova (USACH, IYPT Chile's official international representative — an *authority*
+  signal stronger than any placeholder), Mateusz Tarczynski (Poland, IYPT alumnus, weekly
+  technical coaching), Maximiliano Montenegro (UC physics academic, national jury), Sasha
+  Churikova (MIT '16, part of the 2015–2019 organization — the explicit knowledge-transfer link
+  named in the Ronda 1 ask: her flight is what Ronda 1 funds).
+- **IYPT's own facts, not just Chile's:** pulled from iypt.org — founded 1988, IUPAP medal in
+  2013 for its contribution to physics education, and the Reporter/Opponent/Reviewer
+  Physics-Fight structure with concrete example problems (Leidenfrost effect, chain fountain) from
+  the vault's own educational pitch doc — used to build authority and make the format vivid
+  instead of restating abstract stats already in the hero.
+- **Selective, not exhaustive:** organizer notes contain far more (contact-by-contact outreach
+  tactics, KPI trackers, WhatsApp scripts) that stays out of the sponsor-facing deck entirely —
+  it's internal execution detail, not part of the pitch.
