@@ -200,6 +200,38 @@ contact line. The organizer fills in real values before the link is sent to anyo
 
 - No nonprofit/legal-entity disclosure in the deck (entity isn't formed yet; to be handled
   conversationally with sponsors who ask, per organizer decision).
-- No speaker/mentor identities (mirrors the TEDx dossier's confidentiality stance — no analog
-  content exists yet for IYPT, so this is moot for now but noted for consistency).
+- No speaker/mentor identities beyond what's named in §14 (mirrors the TEDx dossier's
+  confidentiality stance for anything still unconfirmed).
 - No app code changes — this is a standalone artifact, not a new route in `iypt-app`.
+
+## 14. Build addendum — sections added during implementation
+
+Added after the initial approval, in response to direct follow-up requests, before the deck was
+finalized:
+
+- **Track record ("Ya hemos construido algo así antes")** — opens the narrative (right after the
+  hero) by citing TEDxLINTAC Youth as proof of execution: official TED license, 9 speakers, the
+  100-guest cap and the resulting nationwide watch-party network. Modeled on the
+  proof-before-ask pattern found in comparable sponsor decks (Platanus Hack, La Clase) researched
+  before building.
+- **El programa — event roadmap** — the national tournament is reframed as a season, not a single
+  event: Inauguración → Hackathon de Física (teams tackle a handful of the 17 problems,
+  hackathon-format) → Ceremonia (the public reveal of "El Reto" predictions, tying to
+  `2026-06-16-prediction-hook-design.md`) → Rondas clasificatorias → Final nacional → IYPT
+  Internacional (Auckland). This is a real numbered sequence, so numbered markers are used here
+  only (not decoratively elsewhere in the deck).
+- **El equipo** — role-based cards (MIT mentor, Poland-experienced international judge, national
+  academic jury from PUC/UChile/USACH, the student pool itself) with names explicitly marked
+  "por confirmar" rather than invented, consistent with the milestone-threshold placeholder
+  convention in §9.
+- **Alcance y red** — reach/social-proof section: the AJCT partnership (Chile's largest youth
+  science network), Julieta Flores (first Chilean in the GQMC network) as ambassador, and two
+  anonymized influencer follower-count stats (100K+ / 65K+) explicitly held confidential —
+  mirroring the TEDx dossier's own "mantener confidencialidad sobre charlistas" convention.
+- **Respaldo académico** — the existing site's university affiliation logos (PUC, U. de Chile,
+  USACH, MIT) reframed as institutional social proof, rendered as text wordmarks rather than
+  hotlinked images (the Artifact CSP blocks remote image/font requests).
+
+A working copy of the built deck lives at `docs/sponsor-deck/index.html` in this repo (not part
+of the Next.js app — a standalone file), in addition to the hosted Artifact link shared with the
+organizer.
