@@ -7,8 +7,6 @@
 
 ## Hero
 
-**Eyebrow:** IYPT Chile · Propuesta de patrocinio 2026–27
-
 **H1:** En 2018, un colegio de Coyhaique llegó a Beijing y representó a Chile en el Mundial de la Física.
 
 **Lede:** Desde entonces, no se ha vuelto a participar. En julio de 2027, Auckland recibe la 40ª edición del IYPT. Queremos que Chile vuelva para quedarse.
@@ -25,8 +23,6 @@
 
 ## Por qué paró, qué cambia
 
-**Eyebrow:** Por qué paró, qué cambia
-
 **H2:** No dejamos que dependiera de una sola puerta.
 
 **Lede:** El MIT trajo el IYPT a Chile en 2015. Lo que faltó fue una estructura local que no dependiera de una sola universidad para fondos y distribución: ahora si la tenemos.
@@ -36,8 +32,6 @@ Esta vez el proyecto no cuelga de una sola universidad: tenemos un equipo indepe
 ---
 
 ## Qué es el IYPT
-
-**Eyebrow:** Qué es el IYPT
 
 **H2:** El "Mundial de la Física"
 
@@ -57,8 +51,6 @@ La edición 2027 — la 40ª — se realiza en Auckland, Nueva Zelanda, organiza
 
 ## El programa (la temporada)
 
-**Eyebrow:** El programa
-
 **H2:** No es un solo evento. Es una serie de convocatorias.
 
 **Lede:** Antes de llegar a las rondas clasificatorias, construimos el camino con una secuencia de instancias públicas. Cada una, un punto de visibilidad distinto para nuestros partners
@@ -75,8 +67,6 @@ La edición 2027 — la 40ª — se realiza en Auckland, Nueva Zelanda, organiza
 
 ## El equipo
 
-**Eyebrow:** El equipo
-
 **H2:** Gente que ya eligió estar en esto.
 
 **Lede:** Nadie en esta mesa está de paso — cada uno trae algo que la versión anterior del proyecto no tuvo.
@@ -92,8 +82,6 @@ La edición 2027 — la 40ª — se realiza en Auckland, Nueva Zelanda, organiza
 
 ## Alcance y red
 
-**Eyebrow:** Alcance y red
-
 **H2:** La red de ciencia joven más grande de Chile ya está adentro.
 
 **Lede:** No partimos de cero en alcance. Esta temporada se apoya en alianzas y figuras que ya mueven a audiencia científica joven en Chile, antes de sumar un solo peso de pauta paga.
@@ -108,8 +96,6 @@ En conversaciones con estos y otros creadores de contenido enfocados en audienci
 
 ## Respaldo académico
 
-**Eyebrow:** Respaldo académico
-
 **H2:** Quiénes ya caminan con nosotros.
 
 **Lede:** Contamos con el respaldo de académicos y espacios de estas instituciones para sostener el nivel de mentoría y evaluación que el torneo exige.
@@ -119,8 +105,6 @@ En conversaciones con estos y otros creadores de contenido enfocados en audienci
 ---
 
 ## Ronda 1 — La base
-
-**Eyebrow:** La propuesta · Ronda 1
 
 **H2:** La base: $10.000.000 CLP para poner de pie la temporada.
 
@@ -142,8 +126,6 @@ En conversaciones con estos y otros creadores de contenido enfocados en audienci
 
 ## Otras formas de apoyar
 
-**Eyebrow:** Otras formas de apoyar
-
 **H2:** No todo aporte tiene que ser en dinero.
 
 **Lede:** Si un aporte en efectivo no calza con tu organización ahora, hay formas igual de valiosas de ser parte — y cuentan para tu nivel de patrocinio (Bronce, Plata u Oro), no son un simple gesto aparte.
@@ -161,8 +143,6 @@ En conversaciones con estos y otros creadores de contenido enfocados en audienci
 
 ## El camino a Ronda 2
 
-**Eyebrow:** El camino a Ronda 2
-
 **H2:** Tres de cinco metas desbloquean la siguiente etapa.
 
 **Lede:** No te pedimos que financies el viaje a Auckland especulativamente. Revisamos estas cinco métricas en **enero de 2027** — si cumplimos al menos tres, la Ronda 2 se activa para quienes eligieron el aporte escalonado.
@@ -178,8 +158,6 @@ En conversaciones con estos y otros creadores de contenido enfocados en audienci
 ---
 
 ## Ronda 2 — Internacional
-
-**Eyebrow:** La propuesta · Ronda 2
 
 **H2:** Internacional: llevar al equipo Chile a Auckland.
 
@@ -203,8 +181,6 @@ En conversaciones con estos y otros creadores de contenido enfocados en audienci
 ---
 
 ## Contacto
-
-**Eyebrow:** Conversemos
 
 **H2:** Escríbenos y armamos la propuesta a tu medida.
 
