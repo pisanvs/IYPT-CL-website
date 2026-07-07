@@ -9,9 +9,9 @@
 
 **Eyebrow:** IYPT Chile · Propuesta de patrocinio 2026–27
 
-**H1:** En 2018, un colegio de Coyhaique llegó a Beijing y representó a Chile en el Mundial de la Física. Desde entonces, no se ha vuelto a participar.
+**H1:** En 2018, un colegio de Coyhaique llegó a Beijing y representó a Chile en el Mundial de la Física.
 
-**Lede:** En julio de 2027, Auckland recibe la 40ª edición del IYPT. Queremos que Chile vuelva para quedarse.
+**Lede:** Desde entonces, no se ha vuelto a participar. En julio de 2027, Auckland recibe la 40ª edición del IYPT. Queremos que Chile vuelva para quedarse.
 
 **Stats:**
 - `2018` — Beijing, la última vez que Chile compitió
