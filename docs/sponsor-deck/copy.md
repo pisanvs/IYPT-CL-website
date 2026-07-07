@@ -23,7 +23,7 @@
 
 ## Por qué paró, qué cambia
 
-**H2:** No dejamos que dependiera de una sola puerta.
+**H2:** Una nueva organización
 
 **Lede:** El MIT trajo el IYPT a Chile en 2015. Lo que faltó fue una estructura local que no dependiera de una sola universidad para fondos y distribución: ahora si la tenemos.
 
