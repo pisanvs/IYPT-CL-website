@@ -70,10 +70,12 @@ not a disconnected PDF.
    julio 2027, 40ª edición.
 3. **Ronda 1 — La base** ($10.000.000 CLP target) — tier table, what it funds, and the two
    commitment tracks (see §7).
-4. **El camino a Ronda 2** — the 3-of-5 milestone scorecard (see §8), checked January 2027.
-5. **Ronda 2 — Internacional** — the Auckland-trip + event-scaling budget (see §9), the 3×
+4. **Otras formas de apoyar** — the in-kind menu, equivalency framing, and open invitation to
+   pitch a custom proposal (see §8).
+5. **El camino a Ronda 2** — the 3-of-5 milestone scorecard (see §9), checked January 2027.
+6. **Ronda 2 — Internacional** — the Auckland-trip + event-scaling budget (see §10), the 3×
    escalation mechanic, and the explicit forfeiture clause for the staged track.
-6. **Contacto** — email / phone / site fields, styled after the TEDx dossier's contact block,
+7. **Contacto** — email / phone / site fields, styled after the TEDx dossier's contact block,
    left as placeholders for the organizer to fill in with real values before sending.
 
 ## 6. Content sourced from real data
@@ -113,7 +115,36 @@ flying in MIT-affiliated mentors for the national final.
   ask (if unlocked) removes the sponsor from all materials going forward; the *aporte único* track
   never carries this risk because it never opted into a second ask.
 
-## 8. El camino a Ronda 2 — the 3-of-5 milestone scorecard
+## 8. Otras formas de apoyar — the in-kind track
+
+Not every prospective sponsor can commit $2M+ in cash. This section is a lower-friction on-ramp
+into the same tier system for donations of goods/services/time, positioned directly after the
+Ronda 1 tier table (§7) since it feeds into it rather than sitting apart.
+
+**Menu (placeholder categories, organizer can edit before send):**
+- Materiales y equipo de laboratorio para los 17 problemas
+- Venue, audio/video o catering para la final nacional
+- Transporte para equipos de regiones a las rondas clasificatorias
+- Mentoría técnica o jueces para los Physics Fights
+- Diseño, fotografía/video, o cobertura de prensa
+- Merch del equipo (uniformes, credenciales) o premios
+
+**Equivalency mechanic:** in-kind contributions count toward the sponsor's Bronce/Plata/Oro
+benefit level (an in-kind donation covering, say, the national final's venue can earn Plata-level
+benefits even without a $4M cash transfer), not just a token thank-you. There is deliberately **no
+fixed conversion table** in the deck (e.g. no "$X of catering = Y tier") — value is assessed by the
+organizer case by case, since in-kind value is inherently harder to price than cash and a rigid
+formula would either lowball generous offers or overcommit benefits for low-value ones.
+
+**Open invitation to negotiate:** the deck explicitly invites sponsors to pitch a custom proposal
+directly to the organizer rather than picking only from the menu or the cash tiers — a strong or
+strategically valuable in-kind offer can unlock benefits above what a strict equivalency would
+suggest, at the organizer's discretion. Sample copy: *"¿Tienes una idea distinta? Escríbenos —
+evaluamos cada propuesta y una buena idea puede valer más de lo que parece."* This keeps the
+organizer free to make generous, judgment-based deals rather than being boxed in by a published
+formula.
+
+## 9. El camino a Ronda 2 — the 3-of-5 milestone scorecard
 
 Presented as a visual scorecard: hitting **3 of these 5** by **January 2027** (after the national
 final and before international-trip planning must lock in for July 2027) unlocks the Ronda 2 ask
@@ -133,9 +164,9 @@ The organizer will supply the real X thresholds before send; the deck should ren
 clearly-marked TBD, not a guessed number, since these are commitments the organizer will be held
 to.
 
-## 9. Ronda 2 — international trip + event scale-up
+## 10. Ronda 2 — international trip + event scale-up
 
-Unlocked only for *aporte escalonado* sponsors once §8's gate is hit. Ask: **≈3× the sponsor's
+Unlocked only for *aporte escalonado* sponsors once §9's gate is hit. Ask: **≈3× the sponsor's
 Ronda 1 tier** (Bronce → +$6.000.000, Plata → +$12.000.000, Oro → +$18.000.000), which lands close
 to the estimated total need below.
 
@@ -153,19 +184,19 @@ Budget estimate (7-person delegation: 5 estudiantes + 2 profesores/coaches; expl
 | Contingencia (10%) | $2.620.000 | standard buffer |
 | **Total Ronda 2** | **≈ $28.800.000** | |
 
-## 10. Forfeiture rule (explicit, stated in the deck)
+## 11. Forfeiture rule (explicit, stated in the deck)
 
 Applies **only** to the *aporte escalonado* track. If the 3-of-5 gate is hit and a sponsor
 declines the Ronda 2 ask, they are removed from all materials going forward — no partial credit,
 no frozen Ronda-1-only recognition. *Aporte único* sponsors are never subject to this, by
 construction.
 
-## 11. Contact block
+## 12. Contact block
 
 Placeholder fields only (email / phone / site), in the same compact style as the TEDx dossier's
 contact line. The organizer fills in real values before the link is sent to anyone.
 
-## 12. Explicitly out of scope
+## 13. Explicitly out of scope
 
 - No nonprofit/legal-entity disclosure in the deck (entity isn't formed yet; to be handled
   conversationally with sponsors who ask, per organizer decision).
