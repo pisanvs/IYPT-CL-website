@@ -81,7 +81,7 @@ La edición 2027 — la 40ª — se realiza en Auckland, Nueva Zelanda, organiza
 
 **Lede:** Nadie en esta mesa está de paso — cada uno trae algo que la versión anterior del proyecto no tuvo.
 
-- **Max Morel** — *Organizador* — Lidera la convocatoria. Organizó antes TEDxLINTAC Youth — el primer evento con licencia oficial de TED para estudiantes de un colegio chileno.
+- **Max Morel** — *Organizador* — Lidera la convocatoria.
 - **Marina Stepanova** — *Representante oficial IYPT Chile* — Directora de Astrofísica en la USACH. Es el nexo entre Chile y la organización internacional del torneo. Fue parte de los primeros torneos en Rusia.
 - **Mateusz Tarczynski** — *Coaching técnico* — Compitió en el IYPT internacional por Polonia. Preparará semanalmente a los equipos chilenos en el formato que vivió desde adentro.
 - **Maximiliano Montenegro** — *Físico académico, Universidad de la Serena* — Jurado y mentoría técnica en las rondas nacionales — el primero de un cuerpo académico que seguimos armando con PUC, U. de Chile y USACH.
