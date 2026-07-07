@@ -263,6 +263,7 @@
   .menu-list { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
   .menu-list li { padding-left: 1.6rem; position: relative; }
   .menu-list li::before { content: "—"; position: absolute; left: 0; color: var(--brass); }
+  .band--dark .menu-list li::before { color: var(--band-dark-brass); }
   .callout {
     margin-top: 2.2rem;
     padding: 1.5rem 1.7rem;
@@ -299,6 +300,7 @@
     border-top: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
   }
+  .band--dark .gate-banner { border-color: var(--band-dark-line); }
 
   /* ---- budget table ---- */
   .budget-table td:last-child, .budget-table th:last-child { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -323,8 +325,8 @@
   <canvas id="hero-canvas" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow">IYPT Chile · Propuesta de patrocinio 2026–27</p>
-    <h1>En 2018, un colegio de Coyhaique llegó a Beijing y representó a Chile en el Mundial de la Física. Desde entonces, silencio.</h1>
-    <p class="lede">En julio de 2027, Auckland recibe la 40ª edición del IYPT. Queremos que Chile vuelva a estar en esa sala — esta vez, para quedarse.</p>
+    <h1>En 2018, un colegio de Coyhaique llegó a Beijing y representó a Chile en el Mundial de la Física. Desde entonces, no se ha vuelto a participar.</h1>
+    <p class="lede">En julio de 2027, Auckland recibe la 40ª edición del IYPT. Queremos que Chile vuelva para quedarse.</p>
     <div class="hero-stats">
       <div><div class="stat-figure mono">2018</div><div class="stat-label">Beijing, la última vez que Chile compitió</div></div>
       <div><div class="stat-figure mono">9</div><div class="stat-label">años sin un equipo chileno</div></div>
@@ -343,9 +345,8 @@
     <div class="reveal">
       <p class="eyebrow">Por qué paró, qué cambia</p>
       <h2>No dejamos que dependiera de una sola puerta.</h2>
-      <p class="lede">El MIT trajo el IYPT a Chile en 2015 — y ese respaldo nunca se retiró. Lo que faltó fue una estructura local que no dependiera de una sola universidad para fondos y distribución: cuando ese ancla institucional chilena se debilitó, no quedó nada debajo.</p>
-      <p class="ink-soft">Esta vez el proyecto no cuelga de una sola universidad: salimos directo a los colegios, formamos equipos antes de la selección nacional, y construimos quince meses de camino antes de que el próximo equipo Chile pise Auckland.</p>
-      <p class="ink-soft">El MIT sigue en esto — Sasha Churikova, parte de aquel equipo original, vuelve a estar a bordo. Y las cuentas <strong>@iyptchile</strong>, dormidas desde 2019, no las estamos empezando de cero: las estamos despertando.</p>
+      <p class="lede">El MIT trajo el IYPT a Chile en 2015. Lo que faltó fue una estructura local que no dependiera de una sola universidad para fondos y distribución: ahora sí la tenemos.</p>
+      <p class="ink-soft">Esta vez el proyecto no cuelga de una sola universidad: tenemos un equipo independiente, nexo directo a los colegios, partners institucionales y llevamos meses de proceso para que los jóvenes salgan preparados a competir en tan solo unos meses.</p>
     </div>
   </div>
 </section>
@@ -354,12 +355,12 @@
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">Qué es el IYPT</p>
-      <h2>El "Mundial de la Física" — y por qué no es una olimpiada más.</h2>
-      <p class="lede">Nada de exámenes silenciosos. Equipos de enseñanza media investigan durante meses preguntas como por qué una gota de agua flota sobre una plancha al rojo, o por qué una cadena que sacas de una taza forma un arco en el aire antes de caer — y después lo defienden en vivo.</p>
-      <p class="ink-soft">Cada <em>Physics Fight</em> enfrenta a tres equipos: uno presenta su investigación (Reporter), uno la ataca buscando el error (Opponent), uno arbitra el intercambio (Reviewer). Los roles rotan — todos tienen que saber presentar y todos tienen que saber atacar.</p>
+      <h2>El "Mundial de la Física"</h2>
+      <p class="lede">Lo primero: no es una olimpiada tradicional. Nada de pruebas escritas. Equipos de enseñanza media investigan durante meses preguntas como por qué una gota de agua flota sobre una plancha caliente, o por qué una cadena forma un arco en el aire antes de caer de un vaso. Con esto, se enfrentan en batallas físicas en vivo.</p>
+      <p class="ink-soft">Cada <em>Physics Fight</em> enfrenta a tres equipos: uno presenta su investigación (Reporter), otro la ataca buscando el error (Opponent), y el último arbitra el intercambio (Reviewer). Los roles rotan: todos tienen que saber presentar, atacar, y arbitrar.</p>
       <div class="stats-row">
         <div><div class="stat-figure mono">1988</div><div class="stat-label">primer torneo internacional</div></div>
-        <div><div class="stat-figure mono">2013</div><div class="stat-label">medalla IUPAP por su aporte a la educación en física</div></div>
+        <div><div class="stat-figure mono">2013</div><div class="stat-label">Reconocimiento de la IUPAP por su aporte a la educación en física</div></div>
         <div><div class="stat-figure mono">38+</div><div class="stat-label">países</div></div>
         <div><div class="stat-figure mono">17</div><div class="stat-label">problemas abiertos por año</div></div>
       </div>
@@ -372,21 +373,21 @@
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow">El programa</p>
-      <h2>No es un evento. Es una temporada.</h2>
-      <p class="lede">Antes de llegar a las rondas clasificatorias, construimos el camino con una secuencia de instancias públicas — cada una, un punto de visibilidad distinto para quienes nos acompañan.</p>
+      <h2>No es un solo evento. Es una serie de convocatorias.</h2>
+      <p class="lede">Antes de llegar a las rondas clasificatorias, construimos el camino con una secuencia de instancias públicas. Cada una, un punto de visibilidad distinto para nuestros partners.</p>
       <div class="roadmap">
         <div class="roadmap-item">
           <div class="roadmap-num mono">01</div>
           <div>
-            <div class="roadmap-when">Marzo 2026</div>
+            <div class="roadmap-when">Agosto 2026</div>
             <h3>Inauguración</h3>
-            <p class="ink-soft">Lanzamiento público de IYPT Chile: presentamos el torneo, abrimos inscripciones y presentamos a los socios fundadores frente a colegios de todo el país.</p>
+            <p class="ink-soft">Lanzamiento público de IYPT Chile: presentamos el torneo, abrimos inscripciones y presentamos a los partners y socios fundadores a los colegios de todo el país.</p>
           </div>
         </div>
         <div class="roadmap-item">
           <div class="roadmap-num mono">02</div>
           <div>
-            <div class="roadmap-when">Primer semestre 2026 · fecha por confirmar</div>
+            <div class="roadmap-when">Septiembre 2026 · fecha por confirmar</div>
             <h3>Hackathon de Física</h3>
             <p class="ink-soft">Un fin de semana intensivo donde equipos recién formados atacan en conjunto un puñado de los 17 problemas del año — formato de hackathon, no de clase: mentores circulando, resultados en vivo, sin certeza de qué va a funcionar.</p>
           </div>
@@ -394,15 +395,15 @@
         <div class="roadmap-item">
           <div class="roadmap-num mono">03</div>
           <div>
-            <div class="roadmap-when">Antes de las clasificatorias · fecha por confirmar</div>
+            <div class="roadmap-when">Octubre · fecha por confirmar</div>
             <h3>Ceremonia</h3>
-            <p class="ink-soft">El momento en que se revelan en vivo las predicciones que cada estudiante hizo al inscribirse — el cierre simbólico de la etapa de reclutamiento y la apertura de la competencia real.</p>
+            <p class="ink-soft">Cierre simbólico de la etapa de reclutamiento y la apertura de la competencia real.</p>
           </div>
         </div>
         <div class="roadmap-item">
           <div class="roadmap-num mono">04</div>
           <div>
-            <div class="roadmap-when">Mayo 2026</div>
+            <div class="roadmap-when">Diciembre 2026</div>
             <h3>Rondas clasificatorias</h3>
             <p class="ink-soft">Physics Fights presenciales entre los equipos inscritos, en distintas sedes para no concentrar todo en la Región Metropolitana.</p>
           </div>
@@ -410,7 +411,7 @@
         <div class="roadmap-item">
           <div class="roadmap-num mono">05</div>
           <div>
-            <div class="roadmap-when">Junio 2026</div>
+            <div class="roadmap-when">Enero 2027</div>
             <h3>Final nacional</h3>
             <p class="ink-soft">Se define el equipo que representará a Chile — el evento de mayor asistencia y cobertura de toda la temporada.</p>
           </div>
@@ -418,9 +419,17 @@
         <div class="roadmap-item">
           <div class="roadmap-num mono">06</div>
           <div>
+            <div class="roadmap-when">Enero – Julio 2027</div>
+            <h3>Entrenamiento del equipo ganador</h3>
+            <p class="ink-soft">El equipo ganador tendrá acceso a laboratorios, mentores especializados en cada uno de los problemas, y materiales a disposición para preparar su participación.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-num mono">07</div>
+          <div>
             <div class="roadmap-when">Julio 2027</div>
             <h3>IYPT Internacional — Auckland</h3>
-            <p class="ink-soft">El equipo Chile compite en la 40ª edición del torneo, en la Universidad de Auckland, frente a delegaciones de más de 36 países.</p>
+            <p class="ink-soft">El Team Chile compite en la 40ª edición del torneo, en la Universidad de Auckland, frente a delegaciones de más de 36 países.</p>
           </div>
         </div>
       </div>
@@ -438,20 +447,20 @@
         <div class="person-card">
           <div class="person-role">Organizador</div>
           <div class="person-name">Max Morel</div>
-          <p class="small ink-soft">Lidera el proyecto. Organizó antes TEDxLINTAC Youth — el primer evento con licencia oficial de TED para estudiantes de un colegio chileno.</p>
+          <p class="small ink-soft">Lidera la convocatoria. Organizó antes TEDxLINTAC Youth — el primer evento con licencia oficial de TED para estudiantes de un colegio chileno.</p>
         </div>
         <div class="person-card">
           <div class="person-role">Representante oficial IYPT Chile</div>
           <div class="person-name">Marina Stepanova</div>
-          <p class="small ink-soft">Jefa de Astrofísica en la USACH. Es, formalmente, el puente reconocido entre Chile y la organización internacional del torneo.</p>
+          <p class="small ink-soft">Directora de Astrofísica en la USACH. Es el nexo entre Chile y la organización internacional del torneo. Fue parte de los primeros torneos en Rusia.</p>
         </div>
         <div class="person-card">
           <div class="person-role">Coaching técnico</div>
           <div class="person-name">Mateusz Tarczynski</div>
-          <p class="small ink-soft">Compitió en el IYPT internacional por Polonia. Prepara semanalmente a los equipos chilenos en el formato que vivió desde adentro.</p>
+          <p class="small ink-soft">Compitió en el IYPT internacional por Polonia. Preparará semanalmente a los equipos chilenos en el formato que vivió desde adentro.</p>
         </div>
         <div class="person-card">
-          <div class="person-role">Físico académico, UC</div>
+          <div class="person-role">Físico académico, Universidad de la Serena</div>
           <div class="person-name">Maximiliano Montenegro</div>
           <p class="small ink-soft">Jurado y mentoría técnica en las rondas nacionales — el primero de un cuerpo académico que seguimos armando con PUC, U. de Chile y USACH.</p>
         </div>
@@ -476,20 +485,9 @@
       <p class="eyebrow">Alcance y red</p>
       <h2>La red de ciencia joven más grande de Chile ya está adentro.</h2>
       <p class="lede">No partimos de cero en alcance. Esta temporada se apoya en alianzas y figuras que ya mueven a audiencia científica joven en Chile, antes de sumar un solo peso de pauta paga.</p>
-      <div class="people-grid">
-        <div class="person-card">
-          <div class="person-role">Alianza de difusión</div>
-          <div class="person-name">AJCT</div>
-          <p class="small ink-soft">La red de ciencia joven más grande de Chile — nuestro canal directo a estudiantes de enseñanza media en todo el país.</p>
-        </div>
-        <div class="person-card">
-          <div class="person-role">Embajadora</div>
-          <div class="person-name">Julieta Flores</div>
-          <p class="small ink-soft">Primera chilena en integrar la red internacional GQMC — una carta de presentación que abre puertas fuera de Chile.</p>
-        </div>
-      </div>
-      <div class="stats-row" style="margin-top:2.4rem;">
+      <div class="stats-row">
         <div><div class="stat-figure mono">100K+</div><div class="stat-label">seguidores — creador científico juvenil <span class="ink-faint">(nombre en reserva)</span></div></div>
+        <div><div class="stat-figure mono">100K+</div><div class="stat-label">seguidores — fundación enfocada en ciencia y futuro <span class="ink-faint">(nombre en reserva)</span></div></div>
         <div><div class="stat-figure mono">65K+</div><div class="stat-label">seguidores — creador científico juvenil <span class="ink-faint">(nombre en reserva)</span></div></div>
       </div>
       <p class="small ink-soft" style="margin-top:1.4rem;">En conversaciones con estos y otros creadores de contenido enfocados en audiencia joven y científica. Identidades en reserva hasta confirmar participación — igual que hicimos con nuestros charlistas de TEDx.</p>
@@ -518,7 +516,7 @@
     <div class="reveal">
       <p class="eyebrow">La propuesta · Ronda 1</p>
       <h2>La base: $10.000.000 CLP para poner de pie la temporada.</h2>
-      <p class="lede">Este monto financia la temporada completa — inauguración, hackathon, ceremonia y clasificatorias — y trae a Sasha desde el MIT a suelo chileno. Tu logo sale público desde el primer evento, antes de que te pidamos nada más.</p>
+      <p class="lede">Este monto financia la temporada completa — inauguración, hackathon, ceremonia y clasificatorias. Tu logo sale público desde el primer evento, antes de que te pidamos nada más.</p>
       <div class="table-scroll">
         <table>
           <thead>
@@ -538,7 +536,7 @@
         <div class="track-card">
           <div class="track-tag">Opción A</div>
           <h3>Aporte único</h3>
-          <p class="small ink-soft">Tu compromiso es este. Sin segundo llamado, sin cláusulas, sin sorpresas más adelante — ideal si quieres respaldar la temporada nacional y no necesariamente el viaje internacional.</p>
+          <p class="small ink-soft">Tu compromiso es este. No incluye participación en la fase internacional. Ideal si quieres respaldar la temporada nacional y no necesariamente el viaje internacional.</p>
         </div>
         <div class="track-card track-card--escalonado">
           <div class="track-tag">Opción B</div>
@@ -565,7 +563,7 @@
         <li>Merch del equipo (uniformes, credenciales) o premios</li>
       </ul>
       <div class="callout">
-        <p style="margin:0;"><strong>¿Tienes una idea distinta?</strong> Escríbenos directamente. Evaluamos cada propuesta caso a caso — y una buena idea puede valer más de lo que parece en un papel.</p>
+        <p style="margin:0;"><strong>¿Tienes una idea distinta?</strong> Escríbenos directamente y lo conversamos!</p>
       </div>
     </div>
   </div>
@@ -578,11 +576,11 @@
       <h2>Tres de cinco metas desbloquean la siguiente etapa.</h2>
       <p class="lede">No te pedimos que financies el viaje a Auckland especulativamente. Revisamos estas cinco métricas en <strong>enero de 2027</strong> — si cumplimos al menos tres, la Ronda 2 se activa para quienes eligieron el aporte escalonado.</p>
       <div class="scorecard">
-        <div class="score-item"><div class="score-mark">1</div><div><span class="score-goal mono">— equipos</span> registrados nacionalmente al cierre de inscripciones <span class="ink-faint">(por definir)</span></div></div>
-        <div class="score-item"><div class="score-mark">2</div><div>equipos presentes en al menos <span class="score-goal mono">—</span> regiones de Chile, más allá de la Región Metropolitana <span class="ink-faint">(por definir)</span></div></div>
-        <div class="score-item"><div class="score-mark">3</div><div><span class="score-goal mono">—</span> visitantes del sitio / suscriptores / interacciones con enlaces trazados <span class="ink-faint">(por definir)</span></div></div>
-        <div class="score-item"><div class="score-mark">4</div><div><span class="score-goal mono">—</span> menciones de prensa cubriendo el torneo <span class="ink-faint">(por definir)</span></div></div>
-        <div class="score-item"><div class="score-mark">5</div><div>final nacional realizada con éxito, <span class="score-goal mono">—</span> asistentes o espectadores del streaming <span class="ink-faint">(por definir)</span></div></div>
+        <div class="score-item"><div class="score-mark">1</div><div><span class="score-goal mono">20 equipos</span> demuestran interés en participar <span class="ink-faint">(previo a selección)</span></div></div>
+        <div class="score-item"><div class="score-mark">2</div><div>equipos presentes en al menos <span class="score-goal mono">5 regiones</span> de Chile, más allá de la Región Metropolitana <span class="ink-faint">(por definir)</span></div></div>
+        <div class="score-item"><div class="score-mark">3</div><div><span class="score-goal mono">100K+</span> alcance en redes sociales + sitio web</div></div>
+        <div class="score-item"><div class="score-mark">4</div><div>menciones de prensa cubriendo el torneo</div></div>
+        <div class="score-item"><div class="score-mark">5</div><div>final nacional realizada con éxito</div></div>
       </div>
       <div class="gate-banner">3 de 5 → Ronda 2 se activa</div>
     </div>
@@ -595,22 +593,17 @@
       <p class="eyebrow">La propuesta · Ronda 2</p>
       <h2>Internacional: llevar al equipo Chile a Auckland.</h2>
       <p class="lede">Solo se activa si cumplimos la meta anterior. El aporte sugerido es <strong>≈3× tu nivel de Ronda 1</strong> (Bronce → +$6.000.000, Plata → +$12.000.000, Oro → +$18.000.000) — un múltiplo elegido porque coincide, casi exacto, con el costo real estimado de la delegación.</p>
-      <div class="table-scroll">
-        <table class="budget-table">
-          <thead><tr><th>Ítem</th><th>Estimado</th></tr></thead>
-          <tbody>
-            <tr><td>Vuelos internacionales (7 personas)<span class="source-note">5 estudiantes + 2 profesores/coaches</span></td><td class="mono">$10.500.000</td></tr>
-            <tr><td>Alojamiento y viáticos en Auckland (~10 noches)<span class="source-note">Estimado sobre tarifas hoteleras públicas de Auckland</span></td><td class="mono">$4.500.000</td></tr>
-            <tr><td>Inscripción / cuotas IYPT<span class="source-note">Sobre rango de cuotas publicado por IYPT</span></td><td class="mono">$3.000.000</td></tr>
-            <tr><td>Visas y seguros de viaje</td><td class="mono">$700.000</td></tr>
-            <tr><td>Honorarios mentores/jueces galardonados</td><td class="mono">$3.500.000</td></tr>
-            <tr><td>Escalamiento del evento nacional</td><td class="mono">$4.000.000</td></tr>
-            <tr><td>Contingencia (10%)</td><td class="mono">$2.620.000</td></tr>
-            <tr class="budget-total"><td>Total Ronda 2</td><td class="mono">≈ $28.800.000</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="small ink-soft" style="margin-top:1.2rem;">Cifras estimadas, sujetas a confirmación con cotizaciones reales — no son una cotización final.</p>
+      <ul class="menu-list">
+        <li>Vuelos internacionales (7 personas — 5 estudiantes + 2 profesores/coaches)</li>
+        <li>Alojamiento y viáticos en Auckland (~10 noches)</li>
+        <li>Inscripción / cuotas IYPT</li>
+        <li>Visas y seguros de viaje</li>
+        <li>Honorarios mentores/jueces galardonados</li>
+        <li>Escalamiento del evento nacional</li>
+        <li>Contingencia (10%)</li>
+      </ul>
+      <div class="gate-banner">Total Ronda 2 — ≈ $28.800.000</div>
+      <p class="small ink-soft" style="margin-top:1.2rem;">Cifras estimadas, sujetas a confirmación con cotizaciones reales. Se aceptan también aportes en especie.</p>
       <p class="small" style="margin-top:2rem; border-top:1px solid var(--band-dark-line); padding-top:1.4rem;"><strong>Sobre la libertad de salida:</strong> si elegiste el aporte escalonado y decides no continuar en la Ronda 2 una vez activada, no pierdes nada de lo ya aportado — pero sí dejas de figurar en los materiales oficiales de ahí en adelante. Quienes eligieron el aporte único desde el inicio nunca están sujetos a esta cláusula.</p>
     </div>
   </div>
@@ -624,9 +617,9 @@
       <p class="lede">Beijing fue hace nueve años. Auckland puede ser la próxima vez que Chile esté en la sala — con tu nombre en la delegación que lo hizo posible.</p>
       <p class="ink-soft">Con gusto agendamos una conversación para revisar niveles, aporte en especie, o cualquier variación de esta propuesta.</p>
       <div class="contact-fields" style="max-width:none;">
-        <div class="contact-field" style="border-color:var(--line);"><span class="k" style="color:var(--ink-soft);">Correo</span><span>correo@porconfirmar.cl</span></div>
-        <div class="contact-field" style="border-color:var(--line);"><span class="k" style="color:var(--ink-soft);">Teléfono</span><span>+56 9 ____ ____</span></div>
-        <div class="contact-field" style="border-color:var(--line);"><span class="k" style="color:var(--ink-soft);">Sitio</span><span>iyptchile.cl</span></div>
+        <div class="contact-field" style="border-color:var(--line);"><span class="k" style="color:var(--ink-soft);">Correo</span><span>maxmorel@pisanvs.cl</span></div>
+        <div class="contact-field" style="border-color:var(--line);"><span class="k" style="color:var(--ink-soft);">Teléfono</span><span>+56 9 3423 5849</span></div>
+        <div class="contact-field" style="border-color:var(--line);"><span class="k" style="color:var(--ink-soft);">Sitio</span><span>iypt.cl</span></div>
       </div>
     </div>
   </div>
