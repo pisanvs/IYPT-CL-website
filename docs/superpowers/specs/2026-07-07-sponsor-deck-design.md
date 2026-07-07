@@ -209,11 +209,12 @@ contact line. The organizer fills in real values before the link is sent to anyo
 Added after the initial approval, in response to direct follow-up requests, before the deck was
 finalized:
 
-- **Track record ("Ya hemos construido algo así antes")** — opens the narrative (right after the
-  hero) by citing TEDxLINTAC Youth as proof of execution: official TED license, 9 speakers, the
-  100-guest cap and the resulting nationwide watch-party network. Modeled on the
-  proof-before-ask pattern found in comparable sponsor decks (Platanus Hack, La Clase) researched
-  before building.
+- **Organizer credential, not program track record** — TEDxLINTAC Youth is *not* IYPT Chile's
+  track record and the deck must not imply organizational continuity between the two. It appears
+  only as a single line on Max Morel's own "Organizador" card in §"El equipo" (personal
+  experience producing a TED-licensed event), not as a standalone credibility section framing
+  IYPT Chile as "born from the same team." An earlier draft did this and was corrected per
+  explicit organizer feedback.
 - **El programa — event roadmap** — the national tournament is reframed as a season, not a single
   event: Inauguración → Hackathon de Física (teams tackle a handful of the 17 problems,
   hackathon-format) → Ceremonia (the public reveal of "El Reto" predictions, tying to
