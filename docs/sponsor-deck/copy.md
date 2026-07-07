@@ -100,7 +100,6 @@ La edición 2027 — la 40ª — se realiza en Auckland, Nueva Zelanda, organiza
 
 **Stats:**
 - `100K+` seguidores — creador científico juvenil *(nombre en reserva)*
-- `100K+` seguidores — fundación enfocada en ciencia y futuro *(nombre en reserva)*
 - `65K+` seguidores — creador científico juvenil *(nombre en reserva)*
 
 En conversaciones con estos y otros creadores de contenido enfocados en audiencia joven y científica. Identidades en reserva hasta confirmar participación — igual que hicimos con nuestros charlistas de TEDx.
